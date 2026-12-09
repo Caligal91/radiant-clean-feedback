@@ -64,10 +64,13 @@
   <fieldset id="teambox" hidden style="background:#eef7f1;border:1px dashed #1d9a5b">
     <legend>Radiant Clean team only</legend>
     <label class="q" for="temail">Customer email</label>
-    <input type="email" id="temail" name="Customer email (team)" autocomplete="off">
+    <input type="email" id="temail" autocomplete="off" placeholder="customer@example.com">
     <label class="q" for="tdate" style="margin-top:12px">Date of the customer's last clean</label>
-    <input type="date" id="tdate" name="Last clean date (team)">
+    <input type="date" id="tdate">
+    <button type="button" id="tsend" style="margin-top:16px">Create the email to send the form</button>
+    <p class="hint" id="tmsg" style="margin:10px 0 0">This opens a new email to the customer, ready to send from your own email. Check it, then press Send there.</p>
   </fieldset>
+  <input type="hidden" name="Date of clean" id="cleandate">
 
   <p style="margin:0 0 20px;padding:12px 14px;background:#eef7fb;border-left:4px solid var(--green);border-radius:8px"><strong>Your cleaners: Pradeep and Sarita</strong></p>
 
@@ -182,7 +185,22 @@ document.querySelectorAll('.stars').forEach(function(box,i){
     box.insertAdjacentHTML('beforeend','<input type="radio" id="'+id+'" name="'+n+'" value="'+v+' of 5"><label for="'+id+'" title="'+v+' out of 5" aria-label="'+v+' out of 5">&#9733;</label>');
   }
 });
-if(/[?&]team=1/.test(location.search)){document.getElementById('teambox').hidden=false}
+var qs=new URLSearchParams(location.search);
+var cd=qs.get('clean');
+if(cd&&/^\d{4}-\d{2}-\d{2}$/.test(cd)){document.getElementById('cleandate').value=cd}
+if(qs.get('team')==='1'){
+  document.querySelectorAll('#f > fieldset:not(#teambox), #f > p, #go').forEach(function(el){el.hidden=true});
+  document.getElementById('teambox').hidden=false;
+  document.getElementById('tsend').addEventListener('click',function(){
+    var em=document.getElementById('temail').value.trim(),d=document.getElementById('tdate').value,m=document.getElementById('tmsg');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please type the customer’s email address first.';return}
+    if(!d){m.textContent='Please choose the date of the customer’s last clean.';return}
+    var link=location.origin+location.pathname+'?clean='+d;
+    var parts=d.split('-'),nice=new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+    var body='Hi,\n\nThank you for choosing Radiant Clean. Your last clean was on '+nice+'. We would love to hear how Pradeep and Sarita did. It takes about a minute:\n\n'+link+'\n\nThank you,\nThe Radiant Clean team';
+    window.location.href='mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent('How did we do? Radiant Clean')+'&body='+encodeURIComponent(body);
+  });
+}
 var cb=document.getElementById('contactok'),cbox=document.getElementById('contactbox');
 cb.addEventListener('change',function(){cbox.hidden=!cb.checked});
 var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
