@@ -109,6 +109,22 @@
   </fieldset>
 
   <fieldset>
+    <legend>Did you feel safe?</legend>
+    <div class="choices">
+      <label><input type="radio" name="Did you feel safe" value="Yes"><span>Yes</span></label>
+      <label><input type="radio" name="Did you feel safe" value="No"><span>No</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Would you have Pradeep and Sarita back again?</legend>
+    <div class="choices">
+      <label><input type="radio" name="Would have Pradeep and Sarita back" value="Yes"><span>Yes</span></label>
+      <label><input type="radio" name="Would have Pradeep and Sarita back" value="No"><span>No</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
     <legend>Did you have any concerns with the cleaning, or the behaviour of the cleaners Pradeep and Sarita?</legend>
     <div class="choices">
       <label><input type="radio" name="Any concerns" value="No concerns"><span>No concerns</span></label>
@@ -169,8 +185,8 @@ f.addEventListener('submit',function(e){
   if(!f.querySelector('input[name="Overall rating"]:checked')){
     err.textContent='Please give an overall star rating before sending.';err.hidden=false;return;
   }
-  if(!f.querySelector('input[name="Were they punctual"]:checked')||!f.querySelector('input[name="Were they polite"]:checked')||!f.querySelector('input[name="Any concerns"]:checked')){
-    err.textContent='Please answer the punctual, polite and concerns questions before sending.';err.hidden=false;return;
+  if(!f.querySelector('input[name="Were they punctual"]:checked')||!f.querySelector('input[name="Were they polite"]:checked')||!f.querySelector('input[name="Did you feel safe"]:checked')||!f.querySelector('input[name="Would have Pradeep and Sarita back"]:checked')||!f.querySelector('input[name="Any concerns"]:checked')){
+    err.textContent='Please answer the punctual, polite, safe, have-them-back and concerns questions before sending.';err.hidden=false;return;
   }
   go.disabled=true;go.textContent='Sending...';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
