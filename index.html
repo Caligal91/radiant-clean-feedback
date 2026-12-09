@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How did we do? | Radiant Clean</title>
+<title>Check-in | Radiant Clean</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.png">
 <style>
@@ -22,11 +22,6 @@
   input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
   textarea{min-height:120px;resize:vertical}
-  .stars{display:inline-flex;flex-direction:row-reverse;gap:2px}
-  .stars input{position:absolute;opacity:0;width:1px;height:1px}
-  .stars label{font-size:2.3rem;line-height:1;color:#cfd8dc;cursor:pointer;padding:0 3px}
-  .stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--green)}
-  .stars input:focus-visible+label{outline:2px solid var(--blue);border-radius:6px}
   .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
   .row:last-of-type{border-bottom:0}
   .row span.t{font-weight:500}
@@ -51,33 +46,19 @@
 <body>
 <header>
   <img src="logo.png" alt="Radiant Clean">
-  <h1>How did we do?</h1>
-  <p>It takes about a minute, and it helps us look after you better.</p>
+  <h1>Radiant Clean check-in</h1>
+  <p>Three quick questions about your recent clean.</p>
 </header>
 <main>
 <form id="f" novalidate>
   <input type="hidden" name="access_key" value="__WEB3FORMS_KEY__">
-  <input type="hidden" name="subject" value="New Radiant Clean customer feedback">
+  <input type="hidden" name="subject" value="Radiant Clean check-in reply">
   <input type="hidden" name="from_name" value="Radiant Clean Feedback Form">
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
   <fieldset>
-    <label class="q" for="name">Your name <span class="hint">(optional)</span></label>
+    <label class="q" for="name">Your name</label>
     <input type="text" id="name" name="Name" autocomplete="name">
-  </fieldset>
-  <fieldset>
-    <label class="q" for="service">What did we clean for you?</label>
-    <select id="service" name="Service">
-      <option value="">Choose one</option>
-      <option>Regular home cleaning</option>
-      <option>Deep clean</option>
-      <option>End of lease / vacate clean</option>
-      <option>Carpet steam cleaning</option>
-      <option>Window cleaning</option>
-      <option>Upholstery, tile or grout cleaning</option>
-      <option>Office or commercial cleaning</option>
-      <option>Other service</option>
-    </select>
   </fieldset>
   <fieldset>
     <label class="q" for="date">Roughly when was the clean? <span class="hint">(optional)</span></label>
@@ -85,30 +66,36 @@
   </fieldset>
 
   <fieldset>
-    <legend>Please rate us <span class="hint">(tap a star, 5 is best)</span></legend>
-    <div class="row"><span class="t">Overall experience</span><div class="stars" data-name="Overall rating"></div></div>
-    <div class="row"><span class="t">Quality of the clean</span><div class="stars" data-name="Quality of clean"></div></div>
-    <div class="row"><span class="t">On time and reliable</span><div class="stars" data-name="Punctuality"></div></div>
-    <div class="row"><span class="t">Friendly and easy to deal with</span><div class="stars" data-name="Communication"></div></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Would you recommend Radiant Clean to a friend?</legend>
+    <legend>Were they punctual?</legend>
     <div class="choices">
-      <label><input type="radio" name="Would recommend" value="Yes"><span>Yes</span></label>
-      <label><input type="radio" name="Would recommend" value="Maybe"><span>Maybe</span></label>
-      <label><input type="radio" name="Would recommend" value="No"><span>No</span></label>
+      <label><input type="radio" name="Were they punctual" value="Yes"><span>Yes</span></label>
+      <label><input type="radio" name="Were they punctual" value="No"><span>No</span></label>
     </div>
   </fieldset>
 
   <fieldset>
-    <label class="q" for="comments">Anything you'd like to tell us? <span class="hint">What went well, and what we could do better.</span></label>
+    <legend>Were they polite?</legend>
+    <div class="choices">
+      <label><input type="radio" name="Were they polite" value="Yes"><span>Yes</span></label>
+      <label><input type="radio" name="Were they polite" value="No"><span>No</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Did you have any concerns with the cleaning, or the behaviour of the cleaners Pradeep and Sarita?</legend>
+    <div class="choices">
+      <label><input type="radio" name="Any concerns" value="No concerns"><span>No concerns</span></label>
+      <label><input type="radio" name="Any concerns" value="Yes, I have a concern"><span>Yes, I have a concern</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <label class="q" for="comments">Anything else you'd like to tell us? <span class="hint">If you had a concern, please tell us what happened.</span></label>
     <textarea id="comments" name="Comments"></textarea>
   </fieldset>
 
   <fieldset>
-    <label class="check"><input type="checkbox" name="Testimonial OK" value="Yes"> <span>You may use my comments as a testimonial (first name only).</span></label>
-    <label class="check"><input type="checkbox" id="contactok" name="Contact me" value="Yes"> <span>I'd like someone from Radiant Clean to contact me about my feedback.</span></label>
+    <label class="check"><input type="checkbox" id="contactok" name="Contact me" value="Yes"> <span>I'd like someone from Radiant Clean to contact me.</span></label>
     <div id="contactbox" hidden style="margin-top:8px">
       <label class="q" for="contact">Best email or phone number</label>
       <input type="text" id="contact" name="Contact details" autocomplete="email">
@@ -128,21 +115,14 @@
 <footer>Radiant Clean &middot; Quality cleaning you can trust &middot; <a href="https://radiantclean.com.au" style="color:inherit">radiantclean.com.au</a></footer>
 
 <script>
-document.querySelectorAll('.stars').forEach(function(box,i){
-  var n=box.dataset.name;
-  for(var v=5;v>=1;v--){
-    var id='s'+i+'_'+v;
-    box.insertAdjacentHTML('beforeend','<input type="radio" id="'+id+'" name="'+n+'" value="'+v+' of 5"><label for="'+id+'" title="'+v+' out of 5" aria-label="'+v+' out of 5">&#9733;</label>');
-  }
-});
 var cb=document.getElementById('contactok'),cbox=document.getElementById('contactbox');
 cb.addEventListener('change',function(){cbox.hidden=!cb.checked});
 var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
 f.addEventListener('submit',function(e){
   e.preventDefault();
   err.hidden=true;
-  if(!f.querySelector('input[name="Overall rating"]:checked')){
-    err.textContent='Please give an overall star rating before sending.';err.hidden=false;return;
+  if(!f.querySelector('input[name="Were they punctual"]:checked')||!f.querySelector('input[name="Were they polite"]:checked')||!f.querySelector('input[name="Any concerns"]:checked')){
+    err.textContent='Please answer the three questions before sending.';err.hidden=false;return;
   }
   go.disabled=true;go.textContent='Sending...';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
